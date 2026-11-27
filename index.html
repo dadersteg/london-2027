@@ -877,7 +877,7 @@
         <button class="lang-btn" id="btnMamma" type="button" data-guest="mamma">Mamma · SV</button>
         <button class="lang-btn" id="btnSveta" type="button" data-guest="sveta">Баба Света · RU</button>
       </div>
-      <div class="flight-pill is-hidden" id="flightPill">CD 2027 · VÅREN 2027</div>
+      <div class="flight-pill is-hidden" id="flightPill">CD 2027 · LONDON</div>
     </div>
 
     <div class="layout-grid">
@@ -915,7 +915,7 @@
                 <span class="track-dash"></span>
                 <span class="track-dot"></span>
               </div>
-              <div class="flight-meta" id="flightMeta">NON-STOP · SPRING 2027</div>
+              <div class="flight-meta" id="flightMeta">DIREKT · 2027</div>
             </div>
             <div class="airport is-right">
               <div class="iata-code">LHR</div>
@@ -934,8 +934,8 @@
                 <div class="val">CD 2027</div>
               </div>
               <div class="meta-cell">
-                <div class="lbl" id="lblWindow">Window</div>
-                <div class="val" id="windowVal">SPRING 2027</div>
+                <div class="lbl" id="lblWindow">Datum</div>
+                <div class="val" id="windowVal">2027</div>
               </div>
             </div>
             <div class="meta-row">
@@ -1016,6 +1016,28 @@
 (function () {
   const MONTHS_DATA = [
     {
+      id: "jan",
+      sv: "Januari 2027",
+      ru: "Январь 2027",
+      weeks: [
+        { id: "w1", start: "2027-01-04", sv: "v.1 · 4–10 jan",  ru: "4–10 янв" },
+        { id: "w2", start: "2027-01-11", sv: "v.2 · 11–17 jan", ru: "11–17 янв" },
+        { id: "w3", start: "2027-01-18", sv: "v.3 · 18–24 jan", ru: "18–24 янв" },
+        { id: "w4", start: "2027-01-25", sv: "v.4 · 25–31 jan", ru: "25–31 янв" }
+      ]
+    },
+    {
+      id: "feb",
+      sv: "Februari 2027",
+      ru: "Февраль 2027",
+      weeks: [
+        { id: "w5", start: "2027-02-01", sv: "v.5 · 1–7 feb",   ru: "1–7 фев" },
+        { id: "w6", start: "2027-02-08", sv: "v.6 · 8–14 feb",  ru: "8–14 фев" },
+        { id: "w7", start: "2027-02-15", sv: "v.7 · 15–21 feb", ru: "15–21 фев" },
+        { id: "w8", start: "2027-02-22", sv: "v.8 · 22–28 feb", ru: "22–28 фев" }
+      ]
+    },
+    {
       id: "mar",
       sv: "Mars 2027",
       ru: "Март 2027",
@@ -1067,43 +1089,43 @@
       lang: "sv",
       originIata: "ARN",
       originCity: "STOCKHOLM",
-      flightMeta: "DIREKT · VÅREN 2027",
+      flightMeta: "DIREKT · 2027",
       hdrSub: "BOARDINGKORT · JULKLAPP",
       lblGuest: "Passagerare",
       guestVal: "Mamma",
       lblFlight: "Flyg",
-      lblWindow: "Period",
-      windowVal: "VÅREN 2027",
+      lblWindow: "Datum",
+      windowVal: "2027",
       lblClass: "Klass",
       lblIncludes: "Inkluderar",
       includesVal: "Flyg & boende",
       lblIssued: "Utfärdat",
-      welcomeEyebrow: "GOD JUL, KÄRA MAMMA",
-      welcomeText: "Carry, Daniel och lilla Biscotti längtar efter att få skämma bort dig i London i vår. Välj månad, vecka och dagar här nere så bokar vi allt åt dig.",
-      formTitle: "Önska din helg i London",
-      formSub: "Helt oförbindande. Välj så detaljerat du vill, eller lämna flexibelt.",
-      stepTimeLabel: "1. När passar det bäst?",
+      welcomeEyebrow: "GOD JUL MAMMA",
+      welcomeText: "Vi och Biscotti ser så mycket fram emot att få hit dig till London! Välj ungefär när det passar dig här nere så fixar vi resten.",
+      formTitle: "När passar det bäst?",
+      formSub: "Inget blir bokat här, välj bara ungefär när du vill komma eller lämna öppet.",
+      stepTimeLabel: "1. När vill du komma?",
       tierMonthLabel: "Månad",
       tierWeekLabel: "Vecka",
       weekFlexLabel: "Valfri vecka",
       tierDaysLabel: "Dagar i London",
       daysFlexLabel: "Valfria dagar",
-      stepTreatsLabel: "2. Exempel på vad vi kan göra (valfritt)",
+      stepTreatsLabel: "2. Vad är du sugen på att göra? (valfritt)",
       treats: [
-        "En riktigt god middag",
-        "Mysig promenad med Biscotti",
+        "Gå ut och äta en god middag",
+        "Promenad med Biscotti",
         "Afternoon tea i London",
         "Musikal, teater eller museum"
       ],
-      customLabel: "Eller skriv egna idéer och önskemål:",
-      customPlaceholder: "T.ex. ett särskilt kvarter, shopping eller något annat du vill göra...",
-      confirmBtn: "Skicka mitt önskemål",
+      customLabel: "Eller skriv om det är något annat du vill göra:",
+      customPlaceholder: "T.ex. något ställe du vill se, shopping eller vad som helst...",
+      confirmBtn: "Skicka till oss",
       sendingBtn: "Sparar...",
-      confirmSeal: "SPARAT · VÅREN 2027",
-      confirmTitle: "Tack, Mamma! Ditt önskemål är sparat",
-      confirmSub: "Daniel och Carry ser dina önskemål direkt och hör av sig efter jul så bokar vi allt.",
-      resetBtn: "Ändra önskemål",
-      sendErrorMsg: "Kunde inte spara just nu. Kontrollera internetanslutningen och försök igen.",
+      confirmSeal: "SPARAT · LONDON 2027",
+      confirmTitle: "Tack mamma! Vi har fått dina val",
+      confirmSub: "Vi kollar på det och hör av oss efter jul så bokar vi allt.",
+      resetBtn: "Ändra mina val",
+      sendErrorMsg: "Det gick inte att spara just nu. Kolla internetuppkopplingen och prova igen.",
       buildMsg: function (timeSummary, treats, customNote) {
         const extra = treats.length ? " Gärna: " + treats.join(", ") + "." : "";
         const own = customNote ? " Egna idéer: " + customNote + "." : "";
@@ -1114,19 +1136,19 @@
       lang: "ru",
       originIata: "MUC",
       originCity: "MUNICH",
-      flightMeta: "ПРЯМОЙ · ВЕСНА 2027",
+      flightMeta: "ПРЯМОЙ · 2027",
       hdrSub: "ПОСАДОЧНЫЙ ТАЛОН",
       lblGuest: "Пассажир",
       guestVal: "Баба Света",
       lblFlight: "Рейс",
-      lblWindow: "Сезон",
-      windowVal: "ВЕСНА 2027",
+      lblWindow: "Период",
+      windowVal: "2027",
       lblClass: "Класс",
       lblIncludes: "Включено",
-      includesVal: "Перелёт и дом",
+      includesVal: "Перелёт и жильё",
       lblIssued: "Выдан",
       welcomeEyebrow: "С РОЖДЕСТВОМ, ДОРОГАЯ БАБА СВЕТА",
-      welcomeText: "Кэрри, Даниэль и маленький Бискотти очень ждут тебя в Лондон этой весной. Выбери месяц, неделю и дни ниже, а билеты и всё остальное мы организуем сами.",
+      welcomeText: "Кэрри, Даниэль и маленький Бискотти очень ждут тебя в Лондон в 2027 году. Выбери месяц, неделю и дни ниже, а билеты и всё остальное мы организуем сами.",
       formTitle: "Выбрать время поездки",
       formSub: "Ничего бронировать самой не нужно. Выбери удобные даты или оставь свободными.",
       stepTimeLabel: "1. Когда лучше приехать?",
@@ -1146,7 +1168,7 @@
       customPlaceholder: "Например, любимый район, выставка, прогулка или что-то вкусное...",
       confirmBtn: "Подтвердить пожелание",
       sendingBtn: "Сохраняем...",
-      confirmSeal: "СОХРАНЕНО · ВЕСНА 2027",
+      confirmSeal: "СОХРАНЕНО · ЛОНДОН 2027",
       confirmTitle: "Спасибо, Баба Света! Пожелание сохранено",
       confirmSub: "Кэрри и Даниэль увидят твои пожелания и после Рождества всё организуют.",
       resetBtn: "Изменить пожелание",
@@ -1198,7 +1220,7 @@
     const lang = cfg.lang;
     const monthObj = MONTHS_DATA.find((m) => m.id === selectedMonthId);
     if (!monthObj || monthObj.id === "flex") {
-      return lang === "sv" ? "Flexibel (våren 2027)" : "Любое время весной 2027";
+      return lang === "sv" ? "Flexibel (2027)" : "Любое время в 2027 году";
     }
     const monthName = monthObj[lang];
     if (!selectedWeekId || selectedWeekId === "flex") {
@@ -1238,7 +1260,7 @@
     document.getElementById("langSwitch").classList.toggle("is-hidden", lockedGuest);
     const flightPillEl = document.getElementById("flightPill");
     flightPillEl.classList.toggle("is-hidden", !lockedGuest);
-    flightPillEl.textContent = lang === "sv" ? "CD 2027 · VÅREN 2027" : "CD 2027 · ВЕСНА 2027";
+    flightPillEl.textContent = lang === "sv" ? "CD 2027 · LONDON" : "CD 2027 · ЛОНДОН";
     document.getElementById("btnMamma").classList.toggle("is-active", currentGuest === "mamma");
     document.getElementById("btnSveta").classList.toggle("is-active", currentGuest === "sveta");
 
@@ -1298,7 +1320,8 @@
     });
 
     // Tier 2: Weeks (complete even/odd grid symmetry cleanly)
-    const monthObj = MONTHS_DATA.find((m) => m.id === selectedMonthId) || MONTHS_DATA[3];
+    const flexMonth = MONTHS_DATA.find((m) => m.id === "flex");
+    const monthObj = MONTHS_DATA.find((m) => m.id === selectedMonthId) || flexMonth;
     const weekBlock = document.getElementById("weekBlock");
     const weekGrid = document.getElementById("weekGrid");
     weekGrid.innerHTML = "";
