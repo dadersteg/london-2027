@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Carry &amp; Daniel Airways · Royal Treatment Check-In</title>
+<style>
+  :root {
+    --navy: #0B1B30;
+    --navy-deep: #071322;
+    --navy-soft: #142B47;
+    --burgundy: #9E1F24;
+    --burgundy-soft: rgba(158, 31, 36, 0.08);
+    --gold: #C8A258;
+    --gold-light: #E8CF8E;
+    --gold-hairline: rgba(200, 162, 88, 0.45);
+    --cream: #FBF7EE;
+    --paper: #FCF9F2;
+    --stub-bg: #F6F1E5;
+    --surface-white: #FFFFFF;
+    --ivory-pure: #FFFDF7;
+    --slate: #4B596B;
+    --rule: rgba(11, 27, 48, 0.14);
+    --shadow-card: 0 10px 28px rgba(11, 27, 48, 0.065);
+    --radius-card: 20px;
+    --radius-panel: 12px;
+    --radius-btn: 10px;
+    --radius-chip: 8px;
+    --radius-seal: 6px;
+    --serif: 'Baskerville', 'Bodoni 72', 'Georgia', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    --cond: 'DIN Condensed', 'DIN Alternate', 'Helvetica Neue', sans-serif;
+    --mono: ui-monospace, 'SF Mono', 'Courier New', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--cream);
+    color: var(--navy);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px 12px 32px;
+  }
+
+  .layout-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Preview Switcher Pill */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .eyebrow-brand {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    background: var(--stub-bg);
+    border: 1px solid var(--gold-hairline);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .flight-pill {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--slate);
+    background: var(--stub-bg);
+    border: 1px solid var(--gold-hairline);
+    border-radius: 999px;
+    padding: 8px 12px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .is-hidden {
+    display: none;
+  }
+
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: var(--slate);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 10px;
+    min-height: 40px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+
+  .lang-btn:not(.is-active):hover {
+    color: var(--navy);
+    background: var(--paper);
+  }
+
+  .lang-btn:active {
+    transform: scale(0.98);
+  }
+
+  .lang-btn:focus-visible,
+  .pill-opt:focus-visible,
+  .week-opt:focus-visible,
+  .day-chip:focus-visible,
+  .mini-flex-btn:focus-visible,
+  .treat-opt:focus-visible,
+  .custom-input:focus-visible,
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible,
+  .link-reset:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .lang-btn.is-active {
+    background: var(--navy);
+    color: var(--gold-light);
+  }
+
+  /* Boarding Pass Card */
+  .pass-card {
+    background: var(--paper);
+    border: 1px solid var(--gold-hairline);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .pass-header {
+    background: var(--navy);
+    color: var(--gold-light);
+    padding: 12px 12px;
+    border-bottom: 2px solid var(--gold);
+    position: relative;
+  }
+
+  .pass-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    background: var(--burgundy);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .airline-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ivory-pure);
+    white-space: nowrap;
+  }
+
+  .airline-sub {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--gold-light);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  .royal-badge {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--gold-light);
+    border-left: 1px solid var(--gold-hairline);
+    padding-left: 7px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .pass-body {
+    padding: 16px 16px 16px;
+  }
+
+  .route-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .iata-code {
+    font-family: var(--cond);
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .city-name {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--slate);
+    margin-top: 4px;
+  }
+
+  .airport.is-right {
+    text-align: right;
+  }
+
+  .flight-line {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .track {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .track-dash {
+    flex: 1;
+    border-top: 1px dashed var(--rule);
+  }
+
+  .track-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 1px solid var(--navy);
+  }
+
+  .flight-meta {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--burgundy);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* 3-Column Unified Boarding Grid */
+  .meta-grid {
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+  }
+
+  .meta-row {
+    display: grid;
+    grid-template-columns: 1.12fr 1.08fr 0.96fr;
+    gap: 6px;
+    padding: 10px 0;
+  }
+
+  .meta-row + .meta-row {
+    border-top: 1px solid var(--rule);
+  }
+
+  .meta-cell + .meta-cell {
+    border-left: 1px solid var(--rule);
+    padding-left: 8px;
+  }
+
+  .lbl {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 3px;
+  }
+
+  .val {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+
+  .val--accent {
+    color: var(--burgundy);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .welcome-note {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: var(--stub-bg);
+    border: 1px solid var(--gold-hairline);
+    border-radius: var(--radius-panel);
+  }
+
+  .welcome-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--burgundy);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .welcome-text {
+    font-family: var(--serif);
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--navy);
+    margin: 0;
+  }
+
+  /* Interactive Check-In Card */
+  .checkin-card {
+    background: var(--paper);
+    border: 1px solid var(--gold-hairline);
+    border-radius: var(--radius-card);
+    padding: 20px 16px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--navy);
+    margin: 0 0 4px;
+  }
+
+  .section-sub {
+    font-size: 13px;
+    color: var(--slate);
+    line-height: 1.45;
+    margin: 0 0 16px;
+  }
+
+  .step-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin: 0 0 8px;
+  }
+
+  .tier-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    margin: 0 0 8px;
+  }
+
+  .pill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  /* Progressive Month > Week > Days stepped container */
+  .time-subblock {
+    background: var(--stub-bg);
+    border: 1px solid var(--gold-hairline);
+    border-radius: var(--radius-panel);
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .time-subblock.is-hidden {
+    display: none;
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .week-opt {
+    appearance: none;
+    border: 1px solid var(--rule);
+    background: var(--surface-white);
+    color: var(--navy);
+    border-radius: var(--radius-chip);
+    min-height: 44px;
+    padding: 8px 10px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+
+  .week-opt.is-wide {
+    grid-column: 1 / -1;
+  }
+
+  .week-opt:not(.is-selected):hover {
+    border-color: var(--gold);
+    background: var(--paper);
+  }
+
+  .week-opt.is-selected {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--ivory-pure);
+  }
+
+  .days-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .days-hdr .tier-tag {
+    margin: 0;
+  }
+
+  .mini-flex-btn {
+    appearance: none;
+    border: 1px solid var(--gold-hairline);
+    background: var(--surface-white);
+    color: var(--slate);
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 12px;
+    min-height: 40px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .mini-flex-btn:not(.is-selected):hover {
+    border-color: var(--gold);
+    color: var(--navy);
+  }
+
+  .mini-flex-btn.is-selected {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--gold-light);
+  }
+
+  .day-strip {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  .day-chip {
+    appearance: none;
+    border: 1px solid var(--rule);
+    background: var(--surface-white);
+    color: var(--navy);
+    border-radius: var(--radius-chip);
+    min-height: 48px;
+    padding: 6px 2px;
+    font-family: var(--sans);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+
+  .day-chip .dw {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    opacity: 0.8;
+  }
+
+  .day-chip .dn {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .day-chip:not(.is-selected):hover {
+    border-color: var(--gold);
+    background: var(--paper);
+  }
+
+  .day-chip.is-selected {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--ivory-pure);
+  }
+
+  .day-chip.is-selected .dw {
+    color: var(--gold-light);
+    opacity: 1;
+  }
+
+  .section-gap {
+    height: 8px;
+  }
+
+  .pill-opt,
+  .treat-opt {
+    appearance: none;
+    border: 1px solid var(--rule);
+    background: var(--surface-white);
+    color: var(--navy);
+    border-radius: var(--radius-btn);
+    min-height: 46px;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+
+  .pill-opt:not(.is-selected):hover,
+  .treat-opt:not(.is-selected):hover {
+    border-color: var(--gold);
+    background: var(--paper);
+  }
+
+  .pill-opt:active,
+  .week-opt:active,
+  .day-chip:active,
+  .treat-opt:active,
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: scale(0.985);
+  }
+
+  .pill-opt.is-selected {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--ivory-pure);
+  }
+
+  .treat-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .treat-opt.is-selected {
+    background: var(--burgundy-soft);
+    border-color: var(--burgundy);
+    color: var(--navy);
+  }
+
+  .check-mark {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--rule);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    line-height: 1;
+  }
+
+  .pill-opt.is-selected .check-mark {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy);
+  }
+
+  .treat-opt.is-selected .check-mark {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+    color: var(--surface-white);
+  }
+
+  .custom-wrap {
+    margin-bottom: 16px;
+  }
+
+  .custom-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 6px;
+  }
+
+  .custom-input {
+    width: 100%;
+    min-height: 68px;
+    resize: vertical;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-btn);
+    background: var(--surface-white);
+    color: var(--navy);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 10px 12px;
+    transition: border-color 0.15s ease;
+  }
+
+  .custom-input:hover {
+    border-color: var(--gold);
+  }
+
+  .custom-input::placeholder {
+    color: var(--slate);
+    opacity: 0.72;
+  }
+
+  .btn-primary {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: var(--radius-btn);
+    background: var(--navy);
+    color: var(--gold-light);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--navy-soft);
+  }
+
+  /* Confirmation Card */
+  .confirm-panel {
+    display: none;
+  }
+
+  .confirm-panel.is-visible {
+    display: block;
+  }
+
+  .form-panel.is-hidden {
+    display: none;
+  }
+
+  .gold-seal {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-seal);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--burgundy);
+    background: var(--stub-bg);
+    margin-bottom: 12px;
+  }
+
+  .summary-box {
+    background: var(--stub-bg);
+    border: 1px solid var(--gold-hairline);
+    border-radius: var(--radius-panel);
+    padding: 14px 14px;
+    font-family: var(--serif);
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--navy);
+    margin: 12px 0 16px;
+  }
+
+  .action-stack {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .btn-secondary {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-btn);
+    background: var(--surface-white);
+    color: var(--navy);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+  }
+
+  .btn-secondary:hover {
+    background: var(--paper);
+  }
+
+  .link-reset {
+    background: transparent;
+    border: 0;
+    color: var(--slate);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 10px 16px;
+    cursor: pointer;
+    text-decoration: underline;
+    display: block;
+    margin: 4px auto 0;
+  }
+
+  .link-reset:hover {
+    color: var(--navy);
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+    margin-top: 20px;
+  }
+
+  /* Responsive Desktop 2-Column Editorial Layout */
+  @media (min-width: 820px) {
+    .shell {
+      max-width: 920px;
+      padding: 28px 24px 48px;
+    }
+
+    .topbar {
+      margin-bottom: 16px;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .pass-card {
+      position: sticky;
+      top: 24px;
+    }
+
+    .pass-header {
+      padding: 16px 18px;
+    }
+
+    .airline-title {
+      font-size: 12.5px;
+      letter-spacing: 0.1em;
+    }
+
+    .airline-sub {
+      letter-spacing: 0.09em;
+    }
+
+    .royal-badge {
+      padding-left: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .pass-body {
+      padding: 20px 18px 18px;
+    }
+
+    .checkin-card {
+      padding: 24px 22px;
+    }
+
+    .section-title {
+      font-size: 22px;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topbar">
+      <div class="eyebrow-brand" id="topEyebrow">CARRY &amp; DANIEL'S</div>
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Guest view">
+        <button class="lang-btn" id="btnMamma" type="button" data-guest="mamma">Mamma · SV</button>
+        <button class="lang-btn" id="btnSveta" type="button" data-guest="sveta">Баба Света · RU</button>
+      </div>
+      <div class="flight-pill is-hidden" id="flightPill">CD 2027 · VÅREN 2027</div>
+    </div>
+
+    <div class="layout-grid">
+      <section class="pass-card" aria-label="Boarding pass">
+        <div class="pass-header">
+          <div class="header-row">
+            <div class="brand-lockup">
+              <svg width="22" height="16" viewBox="0 0 42 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M1 15 C11 14 15 8 21 3 C27 8 31 14 41 15 C32 17 27 21 21 26 C15 21 10 17 1 15 Z" fill="#E8CF8E" opacity="0.92"/>
+                <circle cx="21" cy="15" r="7.2" fill="#0B1B30" stroke="#E8CF8E" stroke-width="1.2"/>
+                <text x="21" y="17.5" text-anchor="middle" fill="#E8CF8E" font-family="Baskerville, Georgia, serif" font-size="6.4" font-weight="700">C&amp;D</text>
+              </svg>
+              <div>
+                <div class="airline-title">CARRY &amp; DANIEL AIRWAYS</div>
+                <div class="airline-sub" id="hdrSub">BOARDING PASS · CHRISTMAS GIFT</div>
+              </div>
+            </div>
+            <div class="royal-badge">ROYAL TREATMENT</div>
+          </div>
+        </div>
+
+        <div class="pass-body">
+          <div class="route-strip">
+            <div class="airport">
+              <div class="iata-code" id="originIata">ARN</div>
+              <div class="city-name" id="originCity">STOCKHOLM</div>
+            </div>
+            <div class="flight-line">
+              <div class="track">
+                <span class="track-dot"></span>
+                <span class="track-dash"></span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#9E1F24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/>
+                </svg>
+                <span class="track-dash"></span>
+                <span class="track-dot"></span>
+              </div>
+              <div class="flight-meta" id="flightMeta">NON-STOP · SPRING 2027</div>
+            </div>
+            <div class="airport is-right">
+              <div class="iata-code">LHR</div>
+              <div class="city-name">LONDON</div>
+            </div>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-row">
+              <div class="meta-cell">
+                <div class="lbl" id="lblGuest">Passenger</div>
+                <div class="val" id="guestVal">Mamma</div>
+              </div>
+              <div class="meta-cell">
+                <div class="lbl" id="lblFlight">Flight</div>
+                <div class="val">CD 2027</div>
+              </div>
+              <div class="meta-cell">
+                <div class="lbl" id="lblWindow">Window</div>
+                <div class="val" id="windowVal">SPRING 2027</div>
+              </div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-cell">
+                <div class="lbl" id="lblClass">Class</div>
+                <div class="val val--accent">ROYAL TREATMENT</div>
+              </div>
+              <div class="meta-cell">
+                <div class="lbl" id="lblIncludes">Includes</div>
+                <div class="val" id="includesVal">Flights &amp; Stay</div>
+              </div>
+              <div class="meta-cell">
+                <div class="lbl" id="lblIssued">Issued</div>
+                <div class="val">24 DEC 2026</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="welcome-note">
+            <div class="welcome-eyebrow" id="welcomeEyebrow"></div>
+            <p class="welcome-text" id="welcomeText"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="checkin-card" aria-label="Trip check-in">
+        <div class="form-panel" id="formPanel">
+          <h1 class="section-title" id="formTitle"></h1>
+          <p class="section-sub" id="formSub"></p>
+
+          <div class="step-label" id="stepTimeLabel"></div>
+          <div class="tier-tag" id="tierMonthLabel"></div>
+          <div class="pill-grid" id="monthGrid"></div>
+
+          <div class="time-subblock" id="weekBlock">
+            <div class="tier-tag" id="tierWeekLabel"></div>
+            <div class="week-grid" id="weekGrid"></div>
+          </div>
+
+          <div class="time-subblock" id="daysBlock">
+            <div class="days-hdr">
+              <div class="tier-tag" id="tierDaysLabel"></div>
+              <button class="mini-flex-btn" id="daysFlexBtn" type="button"></button>
+            </div>
+            <div class="day-strip" id="dayStrip"></div>
+          </div>
+
+          <div class="section-gap"></div>
+
+          <div class="step-label" id="stepTreatsLabel"></div>
+          <div class="treat-list" id="treatList"></div>
+
+          <div class="custom-wrap">
+            <label class="custom-label" id="customLabel" for="customNote"></label>
+            <textarea class="custom-input" id="customNote" rows="2"></textarea>
+          </div>
+
+          <button class="btn-primary" id="confirmBtn" type="button"></button>
+        </div>
+
+        <div class="confirm-panel" id="confirmPanel">
+          <span class="gold-seal" id="confirmSeal"></span>
+          <h2 class="section-title" id="confirmTitle"></h2>
+          <div class="summary-box" id="confirmSummary"></div>
+          <div class="action-stack">
+            <a class="btn-primary" id="waLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+            <button class="btn-secondary" id="copyBtn" type="button"></button>
+          </div>
+          <button class="link-reset" id="resetBtn" type="button"></button>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer-note">CARRY, DANIEL &amp; BISCOTTI · LONDON 2027</div>
+  </main>
+
+<script>
+(function () {
+  const MONTHS_DATA = [
+    {
+      id: "mar",
+      sv: "Mars 2027",
+      ru: "Март 2027",
+      weeks: [
+        { id: "w9",  start: "2027-03-01", sv: "v.9 · 1–7 mar",   ru: "1–7 мар" },
+        { id: "w10", start: "2027-03-08", sv: "v.10 · 8–14 mar", ru: "8–14 мар" },
+        { id: "w11", start: "2027-03-15", sv: "v.11 · 15–21 mar", ru: "15–21 мар" },
+        { id: "w12", start: "2027-03-22", sv: "v.12 · 22–28 mar", ru: "22–28 мар" }
+      ]
+    },
+    {
+      id: "apr",
+      sv: "April 2027",
+      ru: "Апрель 2027",
+      weeks: [
+        { id: "w13", start: "2027-03-29", sv: "v.13 · 29 mar–4 apr", ru: "29 мар–4 апр" },
+        { id: "w14", start: "2027-04-05", sv: "v.14 · 5–11 apr",     ru: "5–11 апр" },
+        { id: "w15", start: "2027-04-12", sv: "v.15 · 12–18 apr",    ru: "12–18 апр" },
+        { id: "w16", start: "2027-04-19", sv: "v.16 · 19–25 apr",    ru: "19–25 апр" },
+        { id: "w17", start: "2027-04-26", sv: "v.17 · 26 apr–2 maj", ru: "26 апр–2 мая" }
+      ]
+    },
+    {
+      id: "maj",
+      sv: "Maj 2027",
+      ru: "Май 2027",
+      weeks: [
+        { id: "w18", start: "2027-05-03", sv: "v.18 · 3–9 maj",   ru: "3–9 мая" },
+        { id: "w19", start: "2027-05-10", sv: "v.19 · 10–16 maj", ru: "10–16 мая" },
+        { id: "w20", start: "2027-05-17", sv: "v.20 · 17–23 maj", ru: "17–23 мая" },
+        { id: "w21", start: "2027-05-24", sv: "v.21 · 24–30 maj", ru: "24–30 мая" }
+      ]
+    },
+    {
+      id: "flex",
+      sv: "Flexibel",
+      ru: "Любой месяц",
+      weeks: []
+    }
+  ];
+
+  const WEEKDAYS = {
+    sv: ["Mån", "Tis", "Ons", "Tor", "Fre", "Lör", "Sön"],
+    ru: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
+  };
+
+  const DATA = {
+    mamma: {
+      lang: "sv",
+      originIata: "ARN",
+      originCity: "STOCKHOLM",
+      flightMeta: "DIREKT · VÅREN 2027",
+      hdrSub: "BOARDINGKORT · JULKLAPP",
+      lblGuest: "Passagerare",
+      guestVal: "Mamma",
+      lblFlight: "Flyg",
+      lblWindow: "Period",
+      windowVal: "VÅREN 2027",
+      lblClass: "Klass",
+      lblIncludes: "Inkluderar",
+      includesVal: "Flyg & boende",
+      lblIssued: "Utfärdat",
+      welcomeEyebrow: "GOD JUL, KÄRA MAMMA",
+      welcomeText: "Carry, Daniel och lilla Biscotti längtar efter att få skämma bort dig i London i vår. Välj månad, vecka och dagar här nere så bokar vi allt åt dig.",
+      formTitle: "Önska din helg i London",
+      formSub: "Helt oförbindande. Välj så detaljerat du vill, eller lämna flexibelt.",
+      stepTimeLabel: "1. När passar det bäst?",
+      tierMonthLabel: "Månad",
+      tierWeekLabel: "Vecka",
+      weekFlexLabel: "Valfri vecka",
+      tierDaysLabel: "Dagar i London",
+      daysFlexLabel: "Valfria dagar",
+      stepTreatsLabel: "2. Exempel på vad vi kan göra (valfritt)",
+      treats: [
+        "En riktigt god middag",
+        "Mysig promenad med Biscotti",
+        "Afternoon tea i London",
+        "Musikal, teater eller museum"
+      ],
+      customLabel: "Eller skriv egna idéer och önskemål:",
+      customPlaceholder: "T.ex. ett särskilt kvarter, shopping eller något annat du vill göra...",
+      confirmBtn: "Skicka mitt önskemål",
+      confirmSeal: "ROYAL TREATMENT · VÅREN 2027",
+      confirmTitle: "Underbart! Nu längtar vi ännu mer",
+      waBtn: "Öppna i WhatsApp",
+      copyBtn: "Kopiera meddelande",
+      copiedLabel: "Kopierat!",
+      resetBtn: "Ändra val",
+      buildMsg: function (timeSummary, treats, customNote) {
+        const extra = treats.length ? " Gärna: " + treats.join(", ") + "." : "";
+        const own = customNote ? " Egna idéer: " + customNote + "." : "";
+        return "Hej Carry & Daniel! Jag har skannat mitt boardingkort och siktar gärna på London " + timeSummary + "." + extra + own + " Kram Mamma";
+      }
+    },
+    sveta: {
+      lang: "ru",
+      originIata: "MUC",
+      originCity: "MUNICH",
+      flightMeta: "ПРЯМОЙ · ВЕСНА 2027",
+      hdrSub: "ПОСАДОЧНЫЙ ТАЛОН",
+      lblGuest: "Пассажир",
+      guestVal: "Баба Света",
+      lblFlight: "Рейс",
+      lblWindow: "Сезон",
+      windowVal: "ВЕСНА 2027",
+      lblClass: "Класс",
+      lblIncludes: "Включено",
+      includesVal: "Перелёт и дом",
+      lblIssued: "Выдан",
+      welcomeEyebrow: "С РОЖДЕСТВОМ, ДОРОГАЯ БАБА СВЕТА",
+      welcomeText: "Кэрри, Даниэль и маленький Бискотти очень ждут тебя в Лондон этой весной. Выбери месяц, неделю и дни ниже, а билеты и всё остальное мы организуем сами.",
+      formTitle: "Выбрать время поездки",
+      formSub: "Ничего бронировать самой не нужно. Выбери удобные даты или оставь свободными.",
+      stepTimeLabel: "1. Когда лучше приехать?",
+      tierMonthLabel: "Месяц",
+      tierWeekLabel: "Неделя",
+      weekFlexLabel: "Любая неделя",
+      tierDaysLabel: "Дни в Лондоне",
+      daysFlexLabel: "Любые дни",
+      stepTreatsLabel: "2. Идеи, чем заняться (примеры, по желанию)",
+      treats: [
+        "Вкусный ужин в ресторане",
+        "Тёплая прогулка с Бискотти",
+        "Традиционный английский чай",
+        "Театр, концерт или музей"
+      ],
+      customLabel: "Или напиши свои идеи и пожелания:",
+      customPlaceholder: "Например, любимый район, выставка, прогулка или что-то вкусное...",
+      confirmBtn: "Подтвердить пожелание",
+      confirmSeal: "ROYAL TREATMENT · ВЕСНА 2027",
+      confirmTitle: "Прекрасно! Ждём тебя в Лондоне",
+      waBtn: "Открыть в WhatsApp",
+      copyBtn: "Скопировать текст",
+      copiedLabel: "Скопировано!",
+      resetBtn: "Изменить выбор",
+      buildMsg: function (timeSummary, treats, customNote) {
+        const extra = treats.length ? " Хочется: " + treats.join(", ") + "." : "";
+        const own = customNote ? " Свои идеи: " + customNote + "." : "";
+        return "Привет, Кэрри и Даниэль! Посмотрела посадочный талон и с радостью прилечу в Лондон (" + timeSummary + ")." + extra + own + " Обнимаю, Баба Света";
+      }
+    }
+  };
+
+  let currentGuest = "mamma";
+  let selectedMonthId = "apr";
+  let selectedWeekId = "w15";
+  let selectedDayIdxs = new Set([4, 5, 6]); // Default Fri, Sat, Sun
+  let selectedTreats = new Set([0, 1]);
+  let customNotesByGuest = { mamma: "", sveta: "" };
+
+  const params = new URLSearchParams(window.location.search);
+  const gParam = (params.get("g") || "").toLowerCase();
+  const lockedGuest = gParam === "mamma" || gParam === "sveta" || gParam === "ru";
+  if (gParam === "sveta" || gParam === "ru") {
+    currentGuest = "sveta";
+  } else if (gParam === "mamma") {
+    currentGuest = "mamma";
+  }
+
+  function getWeekDays(startIso, lang) {
+    const parts = startIso.split("-").map(Number);
+    const base = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    const names = WEEKDAYS[lang];
+    const out = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(base.getTime() + i * 86400000);
+      out.push({
+        idx: i,
+        weekday: names[i],
+        dayNum: d.getUTCDate()
+      });
+    }
+    return out;
+  }
+
+  function formatTimeSummary(cfg) {
+    const lang = cfg.lang;
+    const monthObj = MONTHS_DATA.find((m) => m.id === selectedMonthId) || MONTHS_DATA[3];
+    if (monthObj.id === "flex") {
+      return lang === "sv" ? "någon gång i vår (flexibel)" : "любой месяц весной";
+    }
+    const monthName = monthObj[lang];
+    if (selectedWeekId === "flex") {
+      return monthName + " (" + cfg.weekFlexLabel.toLowerCase() + ")";
+    }
+    const weekObj = monthObj.weeks.find((w) => w.id === selectedWeekId) || monthObj.weeks[0];
+    const weekLabel = weekObj[lang];
+    if (selectedDayIdxs.size === 0) {
+      return monthName + ", " + weekLabel;
+    }
+    const allDays = getWeekDays(weekObj.start, lang);
+    const picked = Array.from(selectedDayIdxs)
+      .sort((a, b) => a - b)
+      .map((i) => allDays[i].weekday + " " + allDays[i].dayNum);
+    return monthName + ", " + weekLabel + " (" + picked.join(", ") + ")";
+  }
+
+  function render() {
+    const cfg = DATA[currentGuest];
+    const lang = cfg.lang;
+    document.documentElement.lang = lang;
+    document.getElementById("langSwitch").classList.toggle("is-hidden", lockedGuest);
+    const flightPillEl = document.getElementById("flightPill");
+    flightPillEl.classList.toggle("is-hidden", !lockedGuest);
+    flightPillEl.textContent = lang === "sv" ? "CD 2027 · VÅREN 2027" : "CD 2027 · ВЕСНА 2027";
+    document.getElementById("btnMamma").classList.toggle("is-active", currentGuest === "mamma");
+    document.getElementById("btnSveta").classList.toggle("is-active", currentGuest === "sveta");
+
+    document.getElementById("originIata").textContent = cfg.originIata;
+    document.getElementById("originCity").textContent = cfg.originCity;
+    document.getElementById("flightMeta").textContent = cfg.flightMeta;
+    document.getElementById("hdrSub").textContent = cfg.hdrSub;
+    document.getElementById("lblGuest").textContent = cfg.lblGuest;
+    document.getElementById("guestVal").textContent = cfg.guestVal;
+    document.getElementById("lblFlight").textContent = cfg.lblFlight;
+    document.getElementById("lblWindow").textContent = cfg.lblWindow;
+    document.getElementById("windowVal").textContent = cfg.windowVal;
+    document.getElementById("lblClass").textContent = cfg.lblClass;
+    document.getElementById("lblIncludes").textContent = cfg.lblIncludes;
+    document.getElementById("includesVal").textContent = cfg.includesVal;
+    document.getElementById("lblIssued").textContent = cfg.lblIssued;
+    document.getElementById("welcomeEyebrow").textContent = cfg.welcomeEyebrow;
+    document.getElementById("welcomeText").textContent = cfg.welcomeText;
+    document.getElementById("formTitle").textContent = cfg.formTitle;
+    document.getElementById("formSub").textContent = cfg.formSub;
+
+    document.getElementById("stepTimeLabel").textContent = cfg.stepTimeLabel;
+    document.getElementById("tierMonthLabel").textContent = cfg.tierMonthLabel;
+    document.getElementById("tierWeekLabel").textContent = cfg.tierWeekLabel;
+    document.getElementById("tierDaysLabel").textContent = cfg.tierDaysLabel;
+    document.getElementById("daysFlexBtn").textContent = cfg.daysFlexLabel;
+    document.getElementById("daysFlexBtn").classList.toggle("is-selected", selectedDayIdxs.size === 0);
+
+    document.getElementById("stepTreatsLabel").textContent = cfg.stepTreatsLabel;
+    document.getElementById("customLabel").textContent = cfg.customLabel;
+    const noteEl = document.getElementById("customNote");
+    noteEl.placeholder = cfg.customPlaceholder;
+    noteEl.value = customNotesByGuest[currentGuest] || "";
+
+    document.getElementById("confirmBtn").textContent = cfg.confirmBtn;
+    document.getElementById("confirmSeal").textContent = cfg.confirmSeal;
+    document.getElementById("confirmTitle").textContent = cfg.confirmTitle;
+    document.getElementById("waLink").textContent = cfg.waBtn;
+    document.getElementById("copyBtn").textContent = cfg.copyBtn;
+    document.getElementById("resetBtn").textContent = cfg.resetBtn;
+
+    // Tier 1: Months
+    const monthGrid = document.getElementById("monthGrid");
+    monthGrid.innerHTML = "";
+    MONTHS_DATA.forEach((m) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const active = m.id === selectedMonthId;
+      btn.className = "pill-opt" + (active ? " is-selected" : "");
+      btn.innerHTML = "<span>" + m[lang] + "</span><span class='check-mark'>" + (active ? "✓" : "") + "</span>";
+      btn.addEventListener("click", () => {
+        selectedMonthId = m.id;
+        if (m.weeks.length > 0) {
+          selectedWeekId = m.weeks[Math.min(2, m.weeks.length - 1)].id;
+          selectedDayIdxs = new Set([4, 5, 6]);
+        } else {
+          selectedWeekId = "flex";
+          selectedDayIdxs = new Set();
+        }
+        render();
+      });
+      monthGrid.appendChild(btn);
+    });
+
+    // Tier 2: Weeks (complete even/odd grid symmetry cleanly)
+    const monthObj = MONTHS_DATA.find((m) => m.id === selectedMonthId) || MONTHS_DATA[3];
+    const weekBlock = document.getElementById("weekBlock");
+    const weekGrid = document.getElementById("weekGrid");
+    weekGrid.innerHTML = "";
+    if (monthObj.weeks.length === 0) {
+      weekBlock.classList.add("is-hidden");
+    } else {
+      weekBlock.classList.remove("is-hidden");
+      monthObj.weeks.forEach((w) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = w.id === selectedWeekId;
+        btn.className = "week-opt" + (active ? " is-selected" : "");
+        btn.textContent = w[lang];
+        btn.addEventListener("click", () => {
+          selectedWeekId = w.id;
+          if (selectedDayIdxs.size === 0) {
+            selectedDayIdxs = new Set([4, 5, 6]);
+          }
+          render();
+        });
+        weekGrid.appendChild(btn);
+      });
+      const flexWeekBtn = document.createElement("button");
+      flexWeekBtn.type = "button";
+      const flexActive = selectedWeekId === "flex";
+      const spanClass = monthObj.weeks.length % 2 === 0 ? " is-wide" : "";
+      flexWeekBtn.className = "week-opt" + spanClass + (flexActive ? " is-selected" : "");
+      flexWeekBtn.textContent = cfg.weekFlexLabel;
+      flexWeekBtn.addEventListener("click", () => {
+        selectedWeekId = "flex";
+        render();
+      });
+      weekGrid.appendChild(flexWeekBtn);
+    }
+
+    // Tier 3: Days
+    const daysBlock = document.getElementById("daysBlock");
+    const dayStrip = document.getElementById("dayStrip");
+    dayStrip.innerHTML = "";
+    const activeWeek = monthObj.weeks.find((w) => w.id === selectedWeekId);
+    if (!activeWeek) {
+      daysBlock.classList.add("is-hidden");
+    } else {
+      daysBlock.classList.remove("is-hidden");
+      getWeekDays(activeWeek.start, lang).forEach((d) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        const active = selectedDayIdxs.has(d.idx);
+        chip.className = "day-chip" + (active ? " is-selected" : "");
+        chip.innerHTML = "<span class='dw'>" + d.weekday + "</span><span class='dn'>" + d.dayNum + "</span>";
+        chip.addEventListener("click", () => {
+          if (selectedDayIdxs.has(d.idx)) {
+            selectedDayIdxs.delete(d.idx);
+          } else {
+            selectedDayIdxs.add(d.idx);
+          }
+          render();
+        });
+        dayStrip.appendChild(chip);
+      });
+    }
+
+    // Step 2: Examples
+    const treatList = document.getElementById("treatList");
+    treatList.innerHTML = "";
+    cfg.treats.forEach((label, idx) => {
+      const active = selectedTreats.has(idx);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "treat-opt" + (active ? " is-selected" : "");
+      btn.innerHTML = "<span>" + label + "</span><span class='check-mark'>" + (active ? "✓" : "") + "</span>";
+      btn.addEventListener("click", () => {
+        if (selectedTreats.has(idx)) {
+          selectedTreats.delete(idx);
+        } else {
+          selectedTreats.add(idx);
+        }
+        render();
+      });
+      treatList.appendChild(btn);
+    });
+  }
+
+  function showForm() {
+    document.getElementById("formPanel").classList.remove("is-hidden");
+    document.getElementById("confirmPanel").classList.remove("is-visible");
+  }
+
+  document.getElementById("daysFlexBtn").addEventListener("click", () => {
+    selectedDayIdxs = new Set();
+    render();
+  });
+
+  document.getElementById("customNote").addEventListener("input", (e) => {
+    customNotesByGuest[currentGuest] = e.target.value;
+  });
+
+  document.getElementById("btnMamma").addEventListener("click", () => {
+    currentGuest = "mamma";
+    showForm();
+    render();
+  });
+
+  document.getElementById("btnSveta").addEventListener("click", () => {
+    currentGuest = "sveta";
+    showForm();
+    render();
+  });
+
+  document.getElementById("confirmBtn").addEventListener("click", () => {
+    const cfg = DATA[currentGuest];
+    const timeSummary = formatTimeSummary(cfg);
+    const chosenTreats = Array.from(selectedTreats).sort().map((i) => cfg.treats[i]);
+    const customNote = (customNotesByGuest[currentGuest] || "").trim();
+    const msg = cfg.buildMsg(timeSummary, chosenTreats, customNote);
+    document.getElementById("confirmSummary").textContent = msg;
+    document.getElementById("waLink").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    document.getElementById("copyBtn").textContent = cfg.copyBtn;
+    document.getElementById("formPanel").classList.add("is-hidden");
+    document.getElementById("confirmPanel").classList.add("is-visible");
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", () => {
+    const cfg = DATA[currentGuest];
+    const msg = document.getElementById("confirmSummary").textContent || "";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(() => {
+        document.getElementById("copyBtn").textContent = cfg.copiedLabel;
+      });
+    }
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", showForm);
+
+  render();
+})();
+</script>
+</body>
+</html>
