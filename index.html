@@ -703,6 +703,23 @@
     background: var(--navy-soft);
   }
 
+  .btn-primary:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .error-note {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--burgundy);
+    line-height: 1.4;
+  }
+
+  .error-note.is-hidden {
+    display: none;
+  }
+
   /* Confirmation Card */
   .confirm-panel {
     display: none;
@@ -976,18 +993,18 @@
             <textarea class="custom-input" id="customNote" rows="2"></textarea>
           </div>
 
+          <p class="error-note is-hidden" id="sendError"></p>
           <button class="btn-primary" id="confirmBtn" type="button"></button>
         </div>
 
         <div class="confirm-panel" id="confirmPanel">
           <span class="gold-seal" id="confirmSeal"></span>
           <h2 class="section-title" id="confirmTitle"></h2>
+          <p class="section-sub" id="confirmSub"></p>
           <div class="summary-box" id="confirmSummary"></div>
           <div class="action-stack">
-            <a class="btn-primary" id="waLink" href="#" target="_blank" rel="noopener noreferrer"></a>
-            <button class="btn-secondary" id="copyBtn" type="button"></button>
+            <button class="btn-secondary" id="resetBtn" type="button"></button>
           </div>
-          <button class="link-reset" id="resetBtn" type="button"></button>
         </div>
       </section>
     </div>
@@ -1081,16 +1098,16 @@
       customLabel: "Eller skriv egna idéer och önskemål:",
       customPlaceholder: "T.ex. ett särskilt kvarter, shopping eller något annat du vill göra...",
       confirmBtn: "Skicka mitt önskemål",
-      confirmSeal: "ROYAL TREATMENT · VÅREN 2027",
-      confirmTitle: "Underbart! Nu längtar vi ännu mer",
-      waBtn: "Öppna i WhatsApp",
-      copyBtn: "Kopiera meddelande",
-      copiedLabel: "Kopierat!",
-      resetBtn: "Ändra val",
+      sendingBtn: "Sparar...",
+      confirmSeal: "SPARAT · VÅREN 2027",
+      confirmTitle: "Tack, Mamma! Ditt önskemål är sparat",
+      confirmSub: "Daniel och Carry ser dina önskemål direkt och hör av sig efter jul så bokar vi allt.",
+      resetBtn: "Ändra önskemål",
+      sendErrorMsg: "Kunde inte spara just nu. Kontrollera internetanslutningen och försök igen.",
       buildMsg: function (timeSummary, treats, customNote) {
         const extra = treats.length ? " Gärna: " + treats.join(", ") + "." : "";
         const own = customNote ? " Egna idéer: " + customNote + "." : "";
-        return "Hej Carry & Daniel! Jag har skannat mitt boardingkort och siktar gärna på London " + timeSummary + "." + extra + own + " Kram Mamma";
+        return "London " + timeSummary + "." + extra + own;
       }
     },
     sveta: {
@@ -1128,25 +1145,28 @@
       customLabel: "Или напиши свои идеи и пожелания:",
       customPlaceholder: "Например, любимый район, выставка, прогулка или что-то вкусное...",
       confirmBtn: "Подтвердить пожелание",
-      confirmSeal: "ROYAL TREATMENT · ВЕСНА 2027",
-      confirmTitle: "Прекрасно! Ждём тебя в Лондоне",
-      waBtn: "Открыть в WhatsApp",
-      copyBtn: "Скопировать текст",
-      copiedLabel: "Скопировано!",
-      resetBtn: "Изменить выбор",
+      sendingBtn: "Сохраняем...",
+      confirmSeal: "СОХРАНЕНО · ВЕСНА 2027",
+      confirmTitle: "Спасибо, Баба Света! Пожелание сохранено",
+      confirmSub: "Кэрри и Даниэль увидят твои пожелания и после Рождества всё организуют.",
+      resetBtn: "Изменить пожелание",
+      sendErrorMsg: "Не удалось сохранить. Проверь интернет и попробуй ещё раз.",
       buildMsg: function (timeSummary, treats, customNote) {
         const extra = treats.length ? " Хочется: " + treats.join(", ") + "." : "";
         const own = customNote ? " Свои идеи: " + customNote + "." : "";
-        return "Привет, Кэрри и Даниэль! Посмотрела посадочный талон и с радостью прилечу в Лондон (" + timeSummary + ")." + extra + own + " Обнимаю, Баба Света";
+        return "Лондон: " + timeSummary + "." + extra + own;
       }
     }
   };
 
+  const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbzQmbEpulOThycfXMUdg9E6z25yOc1FnDDWAUuCdpJ8NkLhZhgYdrcvyohYrEpZ3RSiaw/exec";
+  const APP_TOKEN = "cd-london-2027";
+
   let currentGuest = "mamma";
-  let selectedMonthId = "apr";
-  let selectedWeekId = "w15";
-  let selectedDayIdxs = new Set([4, 5, 6]); // Default Fri, Sat, Sun
-  let selectedTreats = new Set([0, 1]);
+  let selectedMonthId = null;
+  let selectedWeekId = null;
+  let selectedDayIdxs = new Set();
+  let selectedTreats = new Set();
   let customNotesByGuest = { mamma: "", sveta: "" };
 
   const params = new URLSearchParams(window.location.search);
@@ -1176,15 +1196,18 @@
 
   function formatTimeSummary(cfg) {
     const lang = cfg.lang;
-    const monthObj = MONTHS_DATA.find((m) => m.id === selectedMonthId) || MONTHS_DATA[3];
-    if (monthObj.id === "flex") {
-      return lang === "sv" ? "någon gång i vår (flexibel)" : "любой месяц весной";
+    const monthObj = MONTHS_DATA.find((m) => m.id === selectedMonthId);
+    if (!monthObj || monthObj.id === "flex") {
+      return lang === "sv" ? "Flexibel (våren 2027)" : "Любое время весной 2027";
     }
     const monthName = monthObj[lang];
-    if (selectedWeekId === "flex") {
+    if (!selectedWeekId || selectedWeekId === "flex") {
       return monthName + " (" + cfg.weekFlexLabel.toLowerCase() + ")";
     }
-    const weekObj = monthObj.weeks.find((w) => w.id === selectedWeekId) || monthObj.weeks[0];
+    const weekObj = monthObj.weeks.find((w) => w.id === selectedWeekId);
+    if (!weekObj) {
+      return monthName + " (" + cfg.weekFlexLabel.toLowerCase() + ")";
+    }
     const weekLabel = weekObj[lang];
     if (selectedDayIdxs.size === 0) {
       return monthName + ", " + weekLabel;
@@ -1194,6 +1217,18 @@
       .sort((a, b) => a - b)
       .map((i) => allDays[i].weekday + " " + allDays[i].dayNum);
     return monthName + ", " + weekLabel + " (" + picked.join(", ") + ")";
+  }
+
+  function getSelectedIsoDates(weekObj) {
+    if (!weekObj || selectedDayIdxs.size === 0) return [];
+    const parts = weekObj.start.split("-").map(Number);
+    const base = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    return Array.from(selectedDayIdxs)
+      .sort((a, b) => a - b)
+      .map((idx) => {
+        const d = new Date(base.getTime() + idx * 86400000);
+        return d.toISOString().slice(0, 10);
+      });
   }
 
   function render() {
@@ -1241,8 +1276,7 @@
     document.getElementById("confirmBtn").textContent = cfg.confirmBtn;
     document.getElementById("confirmSeal").textContent = cfg.confirmSeal;
     document.getElementById("confirmTitle").textContent = cfg.confirmTitle;
-    document.getElementById("waLink").textContent = cfg.waBtn;
-    document.getElementById("copyBtn").textContent = cfg.copyBtn;
+    document.getElementById("confirmSub").textContent = cfg.confirmSub;
     document.getElementById("resetBtn").textContent = cfg.resetBtn;
 
     // Tier 1: Months
@@ -1256,13 +1290,8 @@
       btn.innerHTML = "<span>" + m[lang] + "</span><span class='check-mark'>" + (active ? "✓" : "") + "</span>";
       btn.addEventListener("click", () => {
         selectedMonthId = m.id;
-        if (m.weeks.length > 0) {
-          selectedWeekId = m.weeks[Math.min(2, m.weeks.length - 1)].id;
-          selectedDayIdxs = new Set([4, 5, 6]);
-        } else {
-          selectedWeekId = "flex";
-          selectedDayIdxs = new Set();
-        }
+        selectedWeekId = m.weeks.length > 0 ? null : "flex";
+        selectedDayIdxs = new Set();
         render();
       });
       monthGrid.appendChild(btn);
@@ -1285,9 +1314,7 @@
         btn.textContent = w[lang];
         btn.addEventListener("click", () => {
           selectedWeekId = w.id;
-          if (selectedDayIdxs.size === 0) {
-            selectedDayIdxs = new Set([4, 5, 6]);
-          }
+          selectedDayIdxs = new Set();
           render();
         });
         weekGrid.appendChild(btn);
@@ -1300,6 +1327,7 @@
       flexWeekBtn.textContent = cfg.weekFlexLabel;
       flexWeekBtn.addEventListener("click", () => {
         selectedWeekId = "flex";
+        selectedDayIdxs = new Set();
         render();
       });
       weekGrid.appendChild(flexWeekBtn);
@@ -1379,26 +1407,59 @@
     render();
   });
 
-  document.getElementById("confirmBtn").addEventListener("click", () => {
+  document.getElementById("confirmBtn").addEventListener("click", async () => {
     const cfg = DATA[currentGuest];
+    const lang = cfg.lang;
+    const btn = document.getElementById("confirmBtn");
+    const errEl = document.getElementById("sendError");
+    errEl.classList.add("is-hidden");
+    errEl.textContent = "";
+
+    const monthObj = MONTHS_DATA.find((m) => m.id === selectedMonthId);
+    const weekObj = monthObj ? monthObj.weeks.find((w) => w.id === selectedWeekId) : null;
     const timeSummary = formatTimeSummary(cfg);
     const chosenTreats = Array.from(selectedTreats).sort().map((i) => cfg.treats[i]);
     const customNote = (customNotesByGuest[currentGuest] || "").trim();
     const msg = cfg.buildMsg(timeSummary, chosenTreats, customNote);
-    document.getElementById("confirmSummary").textContent = msg;
-    document.getElementById("waLink").href = "https://wa.me/?text=" + encodeURIComponent(msg);
-    document.getElementById("copyBtn").textContent = cfg.copyBtn;
-    document.getElementById("formPanel").classList.add("is-hidden");
-    document.getElementById("confirmPanel").classList.add("is-visible");
-  });
 
-  document.getElementById("copyBtn").addEventListener("click", () => {
-    const cfg = DATA[currentGuest];
-    const msg = document.getElementById("confirmSummary").textContent || "";
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(msg).then(() => {
-        document.getElementById("copyBtn").textContent = cfg.copiedLabel;
+    const payload = {
+      app: APP_TOKEN,
+      guest: currentGuest,
+      guestName: cfg.guestVal,
+      lang: lang,
+      monthId: selectedMonthId || "flex",
+      monthLabel: monthObj ? monthObj[lang] : MONTHS_DATA[3][lang],
+      weekId: selectedWeekId || "flex",
+      weekStart: weekObj ? weekObj.start : "",
+      weekLabel: weekObj ? weekObj[lang] : cfg.weekFlexLabel,
+      isoDates: getSelectedIsoDates(weekObj),
+      timeSummary: timeSummary,
+      treats: chosenTreats,
+      customNote: customNote,
+      summaryText: msg
+    };
+
+    btn.disabled = true;
+    btn.textContent = cfg.sendingBtn;
+    try {
+      const res = await fetch(ENDPOINT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
       });
+      const resData = await res.json();
+      if (!resData || !resData.ok) {
+        throw new Error((resData && resData.error) || "Save failed");
+      }
+      document.getElementById("confirmSummary").textContent = msg;
+      document.getElementById("formPanel").classList.add("is-hidden");
+      document.getElementById("confirmPanel").classList.add("is-visible");
+    } catch (_err) {
+      errEl.textContent = cfg.sendErrorMsg;
+      errEl.classList.remove("is-hidden");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = cfg.confirmBtn;
     }
   });
 
